@@ -67,7 +67,7 @@
     status.textContent = words[lang].load;
     var canvas = byId("unity-canvas"), base = "Build/ScalebounderWeb", files = base;
     // Opened through githack: the large files come straight from GitHub.
-    if (/githack\.com$/.test(location.hostname)) files = "https://raw.githubusercontent.com/MuratJhan/Scalebounderdemo.github.io/main/" + base;
+    if (/githack\.com$/.test(location.hostname)) files = "https://raw.githubusercontent.com/Scalebounderdemo/Scalebounderdemo.github.io/main/" + base;
     var loader = document.createElement("script");
     loader.src = base + ".loader.js";
     loader.onerror = function () { fail("loader missing"); };
