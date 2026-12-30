@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scalebounder</title>
+<meta name="description" content="Çölde geçen aksiyon oyunu Scalebounder'ın demosu. Tarayıcıda ücretsiz oyna.">
+<meta property="og:title" content="Scalebounder">
+<meta property="og:description" content="Play the free demo in your browser.">
+<meta property="og:image" content="https://muratjhan.github.io/Scalebounderdemo.github.io/img/icon-512.png">
+<meta name="theme-color" content="#1d1233">
+<link rel="icon" href="img/icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="scene" id="scene">
+  <div class="layer sky"></div>
+  <div class="layer sun"></div>
+  <div class="layer far"></div>
+  <div class="layer near"></div>
+  <div class="layer front"></div>
+  <button class="lang" id="lang" type="button">English</button>
+  <div class="pitch">
+    <h1><img src="img/logo.png" alt="Scalebounder" width="567" height="66"></h1>
+    <p data-t="pitch">Eli çabuk bir kertenkele, sağlam bir armadillo ve zehirli bir kobra. Çölü canavarlardan temizle, kart topla, bossu indir.</p>
+    <button class="play" id="play" type="button" data-t="play">Demoyu oyna</button>
+    <p class="note" id="note" data-t="note">Ücretsiz. İndirme ve üyelik yok. Klavye ve fare gerekir.</p>
+  </div>
+  <div class="camp" aria-hidden="true">
+    <div class="hero rango"></div>
+    <div class="fire"></div>
+  </div>
+</header>
+
+<main>
+  <section class="posse" aria-labelledby="posse-title">
+    <h2 id="posse-title" data-t="posse">Demoda üç kahraman açık</h2>
+    <ul>
+      <li><div class="hero rango" aria-hidden="true"></div><h3>Rango Scale</h3><p data-t="rango">Eli çabuk bir çöl kertenkelesi. Altıpatlar, pompalı ve tüfek kullanır, kritik vurmayı sever.</p></li>
+      <li><div class="hero bruno" aria-hidden="true"></div><h3>Bruno Shell</h3><p data-t="bruno">Dayak yemeye alışık bir armadillo. Kuyruk bumerangı atar ya da el topuyla ortalığı dağıtır.</p></li>
+      <li><div class="hero selene" aria-hidden="true"></div><h3>Selene Fang</h3><p data-t="selene">Kendi zehri olan bir kobra. Elinde ne olursa olsun her vuruşu zehirler.</p></li>
+    </ul>
+  </section>
+
+  <section class="keys" aria-labelledby="keys-title">
+    <h2 id="keys-title" data-t="keys">Tuşlar</h2>
+    <p data-t="auto">Silahın menzile giren canavara kendi ateş eder. Sen nişan al ve hareket et.</p>
+    <dl>
+      <div><dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd data-t="move">Yürü</dd></div>
+      <div><dt><kbd data-t="mouse">Fare</kbd></dt><dd data-t="aim">Nişan al</dd></div>
+      <div><dt><kbd data-t="space">Boşluk</kbd></dt><dd data-t="dash">Atıl</dd></div>
+      <div><dt><kbd>E</kbd></dt><dd data-t="take">Al, aç</dd></div>
+      <div><dt><kbd>Q</kbd><kbd>R</kbd><kbd>F</kbd></dt><dd data-t="spell">Büyü yap</dd></div>
+      <div><dt><kbd>Tab</kbd></dt><dd data-t="cards">Kartlarını gör</dd></div>
+      <div><dt><kbd>Esc</kbd></dt><dd data-t="pause">Duraklat</dd></div>
+    </dl>
+    <p class="small" data-t="rebind">Tuşları oyunun ayarlarından değiştirebilirsin. Kaydın bu tarayıcıda saklanır; site verilerini silersen kaybolur.</p>
+  </section>
+</main>
+
+<footer><p>Scalebounder, MuratJhan</p></footer>
+
+<div class="stage" id="stage" hidden>
+  <canvas id="unity-canvas" tabindex="-1"></canvas>
+  <div class="loading" id="loading">
+    <img src="img/logo.png" alt="" width="567" height="66">
+    <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-labelledby="status"><i id="fill"></i></div>
+    <p id="status" role="status"></p>
+  </div>
+  <div class="tools">
+    <button id="full" type="button" data-t="full">Tam ekran</button>
+  </div>
+</div>
+<script src="site.js"></script>
+</body>
+</html>

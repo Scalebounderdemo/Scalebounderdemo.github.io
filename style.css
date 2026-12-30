@@ -1,0 +1,84 @@
+@font-face{font-family:"Plex Serif";src:url(fonts/plex-serif.woff) format("woff");font-weight:700;font-display:swap}
+@font-face{font-family:"National Park";src:url(fonts/national-park.woff) format("woff");font-weight:700;font-display:swap}
+:root{--night:#1d1233;--dusk:#3a1a45;--clay:#7c3b2c;--bone:#fbe6c2;--sun:#ffb93f;--ember:#c4432c}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--night);color:var(--bone);font:700 1.125rem/1.5 "National Park",system-ui,sans-serif}
+h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}
+h2{font:700 clamp(1.9rem,4vw,2.9rem)/1.15 "Plex Serif",Georgia,serif;text-wrap:balance}
+h3{font:700 1.5rem/1.2 "Plex Serif",Georgia,serif;color:var(--sun)}
+button{font:inherit;color:inherit;cursor:pointer;border:0}
+:focus-visible{outline:3px solid var(--sun);outline-offset:4px}
+
+/* The title screen of the game, drawn with its own layers. */
+.scene{--px:2;position:relative;min-height:100svh;overflow:hidden;isolation:isolate}
+.layer{position:absolute;z-index:-1;background-repeat:no-repeat;image-rendering:pixelated;inset:0;pointer-events:none}
+.sky{background:url(img/sky.png) center/cover}
+.sun{inset:auto auto 30% 62%;width:440px;height:440px;background-image:url(img/sun.png);background-size:contain;transform:translateX(-50%)}
+.far,.near,.front{inset:auto 0 0 0;background-repeat:repeat-x;background-position:50% 100%}
+.far{height:720px;bottom:22%;background-image:url(img/far.png);background-size:2600px 720px;background-repeat:no-repeat}
+.near{height:720px;bottom:10%;background-image:url(img/near.png);background-size:2600px 720px;background-repeat:no-repeat}
+.front{height:600px;bottom:-9rem;background-image:url(img/front.png);background-size:2600px 600px;background-repeat:no-repeat}
+.scene::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#1d1233e0,#1d123399 38%,#1d123300 62%),linear-gradient(0deg,var(--night),#1d123300 16%)}
+.pitch{position:relative;max-width:38rem;padding:clamp(6rem,17vh,11rem) 1.5rem 4rem clamp(1.5rem,7vw,7rem);box-sizing:content-box}
+.pitch h1 img{display:block;width:min(100%,567px);height:auto;image-rendering:pixelated}
+.pitch p{margin-top:1.6rem;font-size:1.3rem;max-width:33rem}
+.play{margin-top:2.2rem;padding:1.05rem 3.2rem 1.15rem;font:700 1.9rem/1 "Plex Serif",Georgia,serif;color:#fff3dc;background:var(--ember);border-radius:14px;box-shadow:0 6px 0 #6f2018}
+.play:hover{background:#d8523a}
+.play:active{transform:translateY(5px);box-shadow:0 1px 0 #6f2018}
+.pitch .note{font-size:1.05rem;color:#e9c9ad;margin-top:1.8rem}
+.lang{position:absolute;top:1.2rem;right:1.5rem;padding:.5rem 1rem;background:#1d1233b8;border-radius:8px;z-index:1}
+
+.hero{width:288px;height:288px;background-size:2304px 288px;image-rendering:pixelated;animation:frames8 1s steps(8) infinite}
+.rango{background-image:url(img/rango.png)}
+.bruno{background-image:url(img/bruno.png)}
+.selene{background-image:url(img/selene.png)}
+@keyframes frames8{to{background-position-x:-2304px}}
+.camp{position:absolute;right:clamp(1rem,10vw,14rem);bottom:4.5rem;display:flex;align-items:flex-end}
+.camp .hero{width:432px;height:432px;background-size:3456px 432px;animation-name:frames8big}
+@keyframes frames8big{to{background-position-x:-3456px}}
+.fire{width:220px;height:204px;margin-left:-5rem;background:url(img/fire.png) 0 0/1320px 204px;image-rendering:pixelated;animation:fire .67s steps(6) infinite}
+@keyframes fire{to{background-position-x:-1320px}}
+
+/* Below the horizon the page goes underground. */
+main{background:linear-gradient(var(--night),var(--dusk) 60%,var(--clay))}
+section{max-width:78rem;margin:0 auto;padding:clamp(3.5rem,8vw,6.5rem) clamp(1.5rem,5vw,4rem)}
+.posse ul{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:2rem}
+.posse li p{margin-top:.5rem;max-width:22rem}
+.posse .hero{margin:-3.5rem 0 0 -2.5rem;margin-bottom:.4rem}
+.keys{display:grid;grid-template-columns:minmax(16rem,1fr) 1.5fr;column-gap:4rem;align-items:start;padding-top:0}
+.keys h2,.keys p{grid-column:1}
+.keys p{margin-top:1.2rem;max-width:26rem}
+.keys .small{font-size:1rem;color:#f0cfae}
+.keys dl{grid-column:2;grid-row:1/span 4}
+.keys dl div{display:flex;align-items:center;gap:1.5rem;padding:.7rem 0;border-bottom:2px solid #fbe6c226}
+.keys dt{flex:0 0 13.5rem;display:flex;gap:.4rem}
+kbd{font:inherit;min-width:2.6rem;padding:.25rem .7rem .4rem;text-align:center;color:var(--night);background:var(--bone);border-radius:7px;box-shadow:inset 0 -4px 0 #c99f74}
+footer{background:var(--clay);padding:2rem clamp(1.5rem,5vw,4rem) 3rem;text-align:center;font-size:1rem}
+
+.stage{position:fixed;inset:0;z-index:10;background:#000}
+.stage[hidden]{display:none}
+#unity-canvas{display:block;width:100%;height:100%;outline:0;background:var(--night)}
+.loading{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:1.6rem;padding:1.5rem;text-align:center;background:var(--night)}
+.loading[hidden]{display:none}
+.loading img{width:min(80vw,567px);height:auto;image-rendering:pixelated}
+.bar{width:min(80vw,30rem);height:1.4rem;padding:4px;background:#0c0717;border-radius:7px}
+.bar i{display:block;height:100%;width:0;background:var(--sun);border-radius:4px}
+.tools{position:absolute;right:.8rem;bottom:.8rem}
+.tools button{padding:.35rem .8rem;font-size:.95rem;background:#1d1233b8;border-radius:7px;opacity:.55}
+.tools button:hover,.tools button:focus-visible{opacity:1}
+:fullscreen .tools,.tools[hidden]{display:none}
+
+@media (max-width:60rem){
+  .camp .hero{width:288px;height:288px;background-size:2304px 288px;animation-name:frames8}
+  .camp{right:0;bottom:1rem}
+  .fire{width:110px;height:102px;margin-left:-3.5rem;background-size:660px 102px;animation-name:firesmall}
+  .pitch{padding-top:5.5rem;padding-bottom:20rem;box-sizing:border-box}
+  .scene::after{background:linear-gradient(180deg,#1d1233d9,#1d1233a6 55%,#1d123300 78%),linear-gradient(0deg,var(--night),#1d123300 12%)}
+  .posse ul{grid-template-columns:1fr}
+  .keys{display:block}
+  .keys dl{margin-top:1.5rem}
+  .keys dt{flex-basis:11.5rem}
+}
+@keyframes firesmall{to{background-position-x:-660px}}
+@media (prefers-reduced-motion:reduce){.hero,.fire{animation:none}html{scroll-behavior:auto}}
